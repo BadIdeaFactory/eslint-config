@@ -74,6 +74,20 @@ feat: Add the yoda rule and consume it here
 Every merge to `main` publishes. semantic-release picks the version from the
 commit types since the last tag; nobody edits `version` in `package.json`.
 
+The package is built and tested on the Node version in `.node-version`.
+semantic-release often needs a newer one, so
+[`.github/release/`](.github/release) has its own `package.json`, lockfile and
+`.node-version`. To test the release configuration, switch to that Node
+version, then:
+
+```bash
+(cd .github/release && npm ci --engine-strict --ignore-scripts)
+npm run test:release
+```
+
+When a semantic-release update needs a newer Node, change
+`.github/release/.node-version`.
+
 npm versions can't be taken back, so the guard is before the merge:
 `npm run lint:major` fails a branch that marks a breaking change without moving
 the `eslint` peer major, or moves it without marking one. If you change the

@@ -33,6 +33,14 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      - run: npx semantic-release
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .github/release/.node-version
+      - run: npm ci --engine-strict --ignore-scripts
+        working-directory: .github/release
+      - run: npm run test:release
+      - run: .github/release/node_modules/.bin/semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Prevent prepack from rebuilding dist/.
+          NPM_CONFIG_IGNORE_SCRIPTS: true

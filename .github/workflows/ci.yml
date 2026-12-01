@@ -135,3 +135,16 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+
+  test-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .github/release/.node-version
+      - run: npm ci --engine-strict --ignore-scripts
+        working-directory: .github/release
+      - run: npm run test:release
+      - name: Ensure semantic-release runs on this Node version
+        run: .github/release/node_modules/.bin/semantic-release --version
