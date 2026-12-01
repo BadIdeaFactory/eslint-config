@@ -1,7 +1,7 @@
+import importPlugin from '@biffud/eslint-plugin-import';
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import prettier from 'eslint-config-prettier';
-import { flatConfigs as importX } from 'eslint-plugin-import-x';
 import globals from 'globals';
 import { configs as tsConfigs } from 'typescript-eslint';
 import biffudConfigs from './src/index.ts';
@@ -16,8 +16,20 @@ export default defineConfig([
 	js.configs.recommended,
 	tsConfigs.strictTypeChecked,
 	tsConfigs.stylisticTypeChecked,
-	importX.recommended,
-	importX.typescript,
+	{
+		settings: {
+			...importPlugin.flatConfigs.typescript.settings,
+			'import/resolver': { typescript: true },
+		},
+		rules: {
+			'import/default': 'error',
+			'import/export': 'error',
+			'import/namespace': 'error',
+			'import/no-named-as-default': 'error',
+			'import/no-named-as-default-member': 'error',
+			'import/no-unresolved': 'error',
+		},
+	},
 	...biffudConfigs,
 	{
 		languageOptions: {
