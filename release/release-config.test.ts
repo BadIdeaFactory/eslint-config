@@ -1,8 +1,32 @@
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import { describe, it } from 'node:test';
-import { analyzeCommits } from '@semantic-release/commit-analyzer';
-import { generateNotes } from '@semantic-release/release-notes-generator';
 import releaserc from '../.releaserc.json' with { type: 'json' };
+
+interface ReleasePlugins {
+	'@semantic-release/commit-analyzer': {
+		analyzeCommits: (
+			pluginConfig: unknown,
+			context: unknown,
+		) => Promise<string | null>;
+	};
+	'@semantic-release/release-notes-generator': {
+		generateNotes: (pluginConfig: unknown, context: unknown) => Promise<string>;
+	};
+}
+
+const requireReleasePlugin: <Name extends keyof ReleasePlugins>(
+	name: Name,
+) => ReleasePlugins[Name] = createRequire(
+	new URL('../.github/release/package.json', import.meta.url),
+);
+
+const { analyzeCommits } = requireReleasePlugin(
+	'@semantic-release/commit-analyzer',
+);
+const { generateNotes } = requireReleasePlugin(
+	'@semantic-release/release-notes-generator',
+);
 
 const configFor = (name: string): Record<string, unknown> => {
 	const entry = releaserc.plugins.find(

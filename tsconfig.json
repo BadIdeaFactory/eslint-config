@@ -18,6 +18,7 @@
 		"src",
 		"scripts",
 		"triage",
+		"release",
 		"eslint.config.mjs",
 		"commitlint.config.ts"
 	],

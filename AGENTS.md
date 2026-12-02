@@ -13,6 +13,11 @@ to get wrong.
 - `src/index.ts` — composes the modules into the exported `configs`.
 - `src/test/` — the config tests and their fixtures; see its README.
 - `scripts/` — `check-major.ts`, the release guard, and its tests.
+- `.github/release/` — semantic-release and its preset, with their own
+  lockfile, and the Node version they run on.
+- `release/` — the tests for `.releaserc.json`. They use the plugins installed
+  in `.github/release/` and run through `npm run test:release`, separately from
+  `npm test`.
 - `triage/` — the status of every upstream rule we don't configure, and the
   check that runs through `npm run test:rules`, separately from `npm test`.
 - `eslint.config.mjs` — how this repository lints itself. It spreads in
@@ -56,6 +61,10 @@ wrong publishes a version that can't be taken back.
 ## Dependencies
 
 - Don't add an `engines` field.
+- Don't add semantic-release or its plugins to the root `package.json`. They
+  need a newer Node than `.node-version`, and the plugins' peer dependency
+  installs semantic-release. In `.github/release/`, don't list the plugins
+  either: the tests must load the versions semantic-release brings.
 - Don't add `eslint-config-love`; it doesn't support ESLint 10.
 - `typescript`, `@types/node` and `conventional-changelog-conventionalcommits`
   are held back in `.github/dependabot.yml`. Check the upstream peer ranges

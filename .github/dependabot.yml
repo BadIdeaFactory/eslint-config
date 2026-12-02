@@ -25,10 +25,6 @@ updates:
       - dependency-name: 'typescript'
         update-types:
           ['version-update:semver-major', 'version-update:semver-minor']
-      # The 10.x preset needs a changelog writer that
-      # @semantic-release/release-notes-generator does not depend on yet.
-      - dependency-name: 'conventional-changelog-conventionalcommits'
-        update-types: ['version-update:semver-major']
     groups:
       production:
         dependency-type: 'production'
@@ -36,6 +32,27 @@ updates:
           - '*'
       development:
         dependency-type: 'development'
+        patterns:
+          - '*'
+
+  - package-ecosystem: 'npm'
+    directory: '/.github/release'
+    schedule:
+      interval: 'monthly'
+      time: '00:00'
+      timezone: 'Etc/UTC'
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: 'chore'
+      include: 'scope'
+    ignore:
+      # The 10.x preset needs a changelog writer that
+      # @semantic-release/release-notes-generator does not depend on yet.
+      - dependency-name: 'conventional-changelog-conventionalcommits'
+        update-types: ['version-update:semver-major']
+    groups:
+      release:
         patterns:
           - '*'
 
